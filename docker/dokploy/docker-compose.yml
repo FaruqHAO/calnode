@@ -1,0 +1,35 @@
+services:
+  calnode:
+    image: ghcr.io/faruqhao/calnode:custom
+    restart: unless-stopped
+    environment:
+      PORT: "3000"
+      BASE_URL: ${BASE_URL:?Set BASE_URL in Dokploy}
+      DATABASE_URL: sqlite:///data/calnode.db
+      CALNODE_ENCRYPTION_KEY: ${CALNODE_ENCRYPTION_KEY:?Set CALNODE_ENCRYPTION_KEY in Dokploy}
+      CALNODE_RECOVERY_SECRET: ${CALNODE_RECOVERY_SECRET:?Set CALNODE_RECOVERY_SECRET in Dokploy}
+      EMAIL_FROM_NAME: ${EMAIL_FROM_NAME:-Bookings}
+      EMAIL_FROM_ADDRESS: ${EMAIL_FROM_ADDRESS:-bookings@example.com}
+      EMAIL_SMTP_HOST: ${EMAIL_SMTP_HOST:-}
+      EMAIL_SMTP_PORT: ${EMAIL_SMTP_PORT:-587}
+      EMAIL_SMTP_USER: ${EMAIL_SMTP_USER:-}
+      EMAIL_SMTP_PASS: ${EMAIL_SMTP_PASS:-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      MICROSOFT_CLIENT_ID: ${MICROSOFT_CLIENT_ID:-}
+      MICROSOFT_CLIENT_SECRET: ${MICROSOFT_CLIENT_SECRET:-}
+      MICROSOFT_TENANT: ${MICROSOFT_TENANT:-common}
+    volumes:
+      - calnode-data:/data
+    expose:
+      - "3000"
+    networks:
+      - dokploy-network
+
+volumes:
+  calnode-data:
+    name: calnode-data
+
+networks:
+  dokploy-network:
+    external: true
