@@ -3,16 +3,6 @@ name: Build custom Calnode image
 on:
   push:
     branches: [FaruqHAO-patch-1]
-    paths:
-      - "cmd/**"
-      - "internal/**"
-      - "frontend/**"
-      - "Dockerfile"
-      - "entrypoint.sh"
-      - "litestream.yml"
-      - "go.mod"
-      - "go.sum"
-      - ".github/workflows/build-custom-image.yml"
   workflow_dispatch:
 
 permissions:
